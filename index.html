@@ -56,6 +56,7 @@ li.done .chk .v{display:block}
 li.gone{opacity:.3;text-decoration:line-through}
 .empty{display:block;text-align:center;padding:30px 0;opacity:.8}
 .msg{background:var(--blk);color:var(--wht);padding:10px 12px;font-size:17px;margin:0 0 14px}
+.nieuw{text-align:right;margin:4px 0 0}
 .bar{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:4px 14px;margin-top:18px}
 .clear{background:transparent;border:0;color:var(--blk);font:400 19px 'Grenze Gotisch',serif;min-height:44px;padding:0 6px;text-decoration:underline}
 .clear.armed{color:var(--red)}
@@ -82,6 +83,11 @@ li.gone{opacity:.3;text-decoration:line-through}
 </header>
 <div class="wire" aria-hidden="true"></div>
 <p class="msg" id="m" hidden></p>
+<form id="k" autocomplete="off" hidden>
+<input id="kl" placeholder="Plak hier jullie link" aria-label="Link van jullie lijst" enterkeyhint="go">
+<button class="add" type="submit">Open</button>
+</form>
+<p class="nieuw" id="kn" hidden><button class="clear" id="nw" type="button">Of maak een nieuwe lijst</button></p>
 <form id="f" autocomplete="off">
 <input id="t" placeholder="Typ hier..." aria-label="Product" enterkeyhint="done" maxlength="120">
 <button class="add" type="submit">Voeg toe</button>
@@ -99,11 +105,13 @@ const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 let items=[],api=null,armed=false,loaded=false;
 
 // Welke lijst? Staat in de link (#...), anders onthouden, anders nieuwe.
-const VAST='lwon4nh4tc37yy9c'; // jullie lijst
+const OK=/^[a-z0-9]{16,40}$/;
 function listId(){
   const h=location.hash.slice(1);
-  if(/^[a-z0-9]{16,40}$/.test(h)) return h;
-  history.replaceState(null,'','#'+VAST);return VAST;
+  if(OK.test(h)){try{localStorage.setItem('lijst',h)}catch(e){}return h}
+  let st=null;try{st=localStorage.getItem('lijst')}catch(e){}
+  if(st&&OK.test(st)){history.replaceState(null,'','#'+st);return st}
+  return null;
 }
 const LIST=listId();
 
@@ -179,8 +187,14 @@ $('y').addEventListener('click',async()=>{
   for(const it of items.filter(i=>i.done)){try{await api.del(it.id)}catch(x){}}
 });
 
-const ready=CONFIG&&CONFIG.apiKey&&!String(CONFIG.apiKey).includes('PLAK');
-try{api=ready?await startFirebase():startLocal()}catch(e){err('Kan geen verbinding maken. Check je internet.')}
+if(!LIST){
+  $('f').hidden=true;$('k').hidden=false;$('kn').hidden=false;
+  const go=c=>{try{localStorage.setItem('lijst',c)}catch(e){}location.hash=c;location.reload()};
+  $('k').addEventListener('submit',e=>{e.preventDefault();const m=$('kl').value.match(/#([a-z0-9]{16,40})/)||$('kl').value.trim().match(/^([a-z0-9]{16,40})$/);if(m)go(m[1]);else err('Dat is geen geldige link. Plak de hele link, met het stuk na de #.')});
+  $('nw').addEventListener('click',()=>go([...crypto.getRandomValues(new Uint8Array(16))].map(b=>(b%36).toString(36)).join('')));
+}
+const ready=LIST&&CONFIG&&CONFIG.apiKey&&!String(CONFIG.apiKey).includes('PLAK');
+if(LIST)try{api=ready?await startFirebase():startLocal()}catch(e){err('Kan geen verbinding maken. Check je internet.')}
 </script>
 </body>
 </html>
