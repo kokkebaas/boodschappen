@@ -22,17 +22,17 @@
    LAYOUT: rand van prikkeldraad, kop met kip, prikkeldraad, invoer, lijst */
 :root{--red:#ef3b2d;--blk:#111;--wht:#fff;--top:#e48bd6;--bot:#b67ad9;--b:30px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{background:var(--bot)}
-body{margin:0;min-height:100vh;min-height:100dvh;color:var(--wht);font:21px/1.3 MedievalSharp,Georgia,serif;overflow-x:clip;
-  background:linear-gradient(170deg,var(--top),var(--bot)) fixed}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}html{background:var(--bot)}
+body{margin:0;position:fixed;inset:0;color:var(--wht);font:21px/1.3 MedievalSharp,Georgia,serif;overflow-x:clip;
+  background:linear-gradient(170deg,var(--top),var(--bot))}
 body::before{content:"";position:fixed;inset:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);pointer-events:none;z-index:5;
   background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 60 18%22 width=%2260%22 height=%2218%22%3E%3Cg fill=%22none%22 stroke=%22%23111%22 stroke-width=%221.8%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M0 9 C15 3 15 15 30 9 S45 3 60 9%22/%3E%3Cpath d=%22M0 9 C15 15 15 3 30 9 S45 15 60 9%22/%3E%3Cpath d=%22M26 3 L34 15 M34 3 L26 15%22/%3E%3C/g%3E%3C/svg%3E") 0 6px/60px 18px repeat-x,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 60 18%22 width=%2260%22 height=%2218%22%3E%3Cg fill=%22none%22 stroke=%22%23111%22 stroke-width=%221.8%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M0 9 C15 3 15 15 30 9 S45 3 60 9%22/%3E%3Cpath d=%22M0 9 C15 15 15 3 30 9 S45 15 60 9%22/%3E%3Cpath d=%22M26 3 L34 15 M34 3 L26 15%22/%3E%3C/g%3E%3C/svg%3E") 0 calc(100% - 6px)/60px 18px repeat-x,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 18 60%22 width=%2218%22 height=%2260%22%3E%3Cg fill=%22none%22 stroke=%22%23111%22 stroke-width=%221.8%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M9 0 C3 15 15 15 9 30 S3 45 9 60%22/%3E%3Cpath d=%22M9 0 C15 15 3 15 9 30 S15 45 9 60%22/%3E%3Cpath d=%22M3 26 L15 34 M3 34 L15 26%22/%3E%3C/g%3E%3C/svg%3E") 6px 0/18px 60px repeat-y,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 18 60%22 width=%2218%22 height=%2260%22%3E%3Cg fill=%22none%22 stroke=%22%23111%22 stroke-width=%221.8%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M9 0 C3 15 15 15 9 30 S3 45 9 60%22/%3E%3Cpath d=%22M9 0 C15 15 3 15 9 30 S15 45 9 60%22/%3E%3Cpath d=%22M3 26 L15 34 M3 34 L15 26%22/%3E%3C/g%3E%3C/svg%3E") calc(100% - 6px) 0/18px 60px repeat-y}
-main{max-width:560px;margin:0 auto;padding:calc(var(--b) + 14px + env(safe-area-inset-top)) calc(var(--b) + 10px) calc(var(--b) + 40px + env(safe-area-inset-bottom))}
+main{position:absolute;top:calc(var(--b) + 2px + env(safe-area-inset-top));bottom:calc(var(--b) + 2px + env(safe-area-inset-bottom));left:var(--b);right:var(--b);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px max(10px,calc(50% - 270px)) 30px}
 header{display:flex;align-items:center;gap:14px}.hd{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 header svg{width:74px;height:92px;flex:none;background:var(--wht);border:3px solid var(--blk);border-radius:6px;padding:4px;transform:rotate(-3deg)}
 h1{margin:0;font:700 clamp(34px,10vw,56px)/1 'Grenze Gotisch',serif;color:var(--red)}
 .wire{height:18px;margin:16px -6px 18px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 60 18%22 width=%2260%22 height=%2218%22%3E%3Cg fill=%22none%22 stroke=%22%23111%22 stroke-width=%221.8%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M0 9 C15 3 15 15 30 9 S45 3 60 9%22/%3E%3Cpath d=%22M0 9 C15 15 15 3 30 9 S45 15 60 9%22/%3E%3Cpath d=%22M26 3 L34 15 M34 3 L26 15%22/%3E%3C/g%3E%3C/svg%3E") 0 0/60px 18px repeat-x}
-form{display:flex;gap:10px;position:sticky;top:calc(var(--b) + env(safe-area-inset-top));z-index:3;padding:6px 0 14px}
+form{display:flex;gap:10px;position:sticky;top:0;background:linear-gradient(var(--top) 85%,transparent);z-index:3;padding:6px 0 14px}
 input{flex:1;font:400 20px MedievalSharp,Georgia,serif;padding:10px 14px;min-height:54px;border:3px solid var(--blk);background:var(--wht);color:var(--blk);-webkit-appearance:none;
   border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
 input::placeholder{color:#9a7aa6}
@@ -62,7 +62,7 @@ li.gone{opacity:.3;text-decoration:line-through}
 .toast.on{opacity:1}
 @keyframes in{from{opacity:0;transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){li{animation:none}}
-@media(max-width:430px){:root{--b:30px}main{padding-left:calc(var(--b) + 6px);padding-right:calc(var(--b) + 6px)}input{font-size:18px;padding:10px}}@media(max-width:380px){header svg{width:62px;height:78px}}
+@media(max-width:430px){:root{--b:30px}main{padding-left:6px;padding-right:6px}input{font-size:18px;padding:10px}}@media(max-width:380px){header svg{width:62px;height:78px}}
 </style>
 </head>
 <body>
