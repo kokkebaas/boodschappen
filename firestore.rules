@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Alleen wie de geheime lijst-link heeft, kan de lijst lezen en aanpassen.
+    match /lists/{list}/items/{item} {
+      allow read: if list.size() >= 16;
+      allow delete: if list.size() >= 16;
+      allow create, update: if list.size() >= 16
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 120;
+    }
+  }
+}
