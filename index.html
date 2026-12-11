@@ -20,12 +20,12 @@
    PICTURE: de kip met schoentjes en een boodschappenmandje
    COLOUR and TYPE: lila-roze verloop, rood, zwart, wit; Grenze Gotisch + MedievalSharp
    LAYOUT: rand van prikkeldraad, kop met kip, prikkeldraad, invoer, lijst */
-:root{--red:#ef3b2d;--blk:#111;--wht:#fff;--top:#e48bd6;--bot:#b67ad9;--b:30px}
+:root{--red:#ef3b2d;--blk:#111;--wht:#fff;--pnk:#e48bd6;--top:var(--pnk);--b:30px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-html{height:100%;background:var(--bot)}
+html{height:100%;background:var(--pnk)}
 body{margin:0;min-height:100%;min-height:100vh;min-height:100lvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 24px) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 10px) env(safe-area-inset-left);color:var(--wht);font:21px/1.3 MedievalSharp,Georgia,serif;overflow-x:clip;
-  background:linear-gradient(170deg,var(--top),var(--bot))}
+  background:var(--pnk)}
 
 main{position:relative;flex:1;width:100%;padding:calc(var(--b) + 14px) max(calc(var(--b) + 10px),calc(50% - 270px)) calc(var(--b) + 30px);
   background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 60 18%22 width=%2260%22 height=%2218%22%3E%3Cg fill=%22none%22 stroke=%22%23111%22 stroke-width=%221.8%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M0 9 C15 3 15 15 30 9 S45 3 60 9%22/%3E%3Cpath d=%22M0 9 C15 15 15 3 30 9 S45 15 60 9%22/%3E%3Cpath d=%22M26 3 L34 15 M34 3 L26 15%22/%3E%3C/g%3E%3C/svg%3E") 0 6px/60px 18px repeat-x,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 60 18%22 width=%2260%22 height=%2218%22%3E%3Cg fill=%22none%22 stroke=%22%23111%22 stroke-width=%221.8%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M0 9 C15 3 15 15 30 9 S45 3 60 9%22/%3E%3Cpath d=%22M0 9 C15 15 15 3 30 9 S45 15 60 9%22/%3E%3Cpath d=%22M26 3 L34 15 M34 3 L26 15%22/%3E%3C/g%3E%3C/svg%3E") 0 calc(100% - 6px)/60px 18px repeat-x,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 18 60%22 width=%2218%22 height=%2260%22%3E%3Cg fill=%22none%22 stroke=%22%23111%22 stroke-width=%221.8%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M9 0 C3 15 15 15 9 30 S3 45 9 60%22/%3E%3Cpath d=%22M9 0 C15 15 3 15 9 30 S15 45 9 60%22/%3E%3Cpath d=%22M3 26 L15 34 M3 34 L15 26%22/%3E%3C/g%3E%3C/svg%3E") 6px 0/18px 60px repeat-y,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 18 60%22 width=%2218%22 height=%2260%22%3E%3Cg fill=%22none%22 stroke=%22%23111%22 stroke-width=%221.8%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M9 0 C3 15 15 15 9 30 S3 45 9 60%22/%3E%3Cpath d=%22M9 0 C15 15 3 15 9 30 S15 45 9 60%22/%3E%3Cpath d=%22M3 26 L15 34 M3 34 L15 26%22/%3E%3C/g%3E%3C/svg%3E") calc(100% - 6px) 0/18px 60px repeat-y}
