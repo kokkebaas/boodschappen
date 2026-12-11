@@ -22,8 +22,9 @@
    LAYOUT: rand van prikkeldraad, kop met kip, prikkeldraad, invoer, lijst */
 :root{--red:#ef3b2d;--blk:#111;--wht:#fff;--top:#e48bd6;--bot:#b67ad9;--b:30px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{background:var(--bot)}
-body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);color:var(--wht);font:21px/1.3 MedievalSharp,Georgia,serif;overflow-x:clip;
+[hidden]{display:none!important}
+html{background:var(--top)}
+body{margin:0;padding:calc(env(safe-area-inset-top) + 14px) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 10px) env(safe-area-inset-left);color:var(--wht);font:21px/1.3 MedievalSharp,Georgia,serif;overflow-x:clip;
   background:linear-gradient(170deg,var(--top),var(--bot)) 0 0/100% 100% no-repeat}
 
 main{position:relative;min-height:100vh;min-height:100svh;padding:calc(var(--b) + 14px) max(calc(var(--b) + 10px),calc(50% - 270px)) calc(var(--b) + 30px);
